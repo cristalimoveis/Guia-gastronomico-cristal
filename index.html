@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f2e9">
+<title>Cristal | Guia gastronômico do Litoral Norte</title>
+<style>
+:root{--ink:#51483d;--muted:#8a8175;--paper:#fbf9f5;--card:#fffefa;--sage:#f1eee7;--sage2:#f7f3eb;--terra:#c9a875;--line:#eee8dd;--gold:#c9a875}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit}.shell{max-width:1120px;margin:auto;padding:0 22px}
+header{padding:24px 0 0}.topline{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.brand{font-family:Georgia,serif;font-size:22px;letter-spacing:-.04em;text-transform:none;color:var(--ink);font-weight:bold}
+.hero{margin:24px 0 28px;background:#f3efe6;border-radius:28px;min-height:300px;overflow:hidden;position:relative;display:flex;align-items:center;padding:clamp(28px,6vw,68px)}
+.hero:after{content:"";position:absolute;width:330px;height:330px;border-radius:50%;right:7%;top:-65px;background:radial-gradient(circle at 40% 40%,#fffdf7 0 22%,#ead9b9 23% 25%,#e8dfcf 26% 58%,#d9c9ad 59%);opacity:.9}
+.hero:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:21%;bottom:-115px;border:1px solid rgba(32,58,54,.25)}
+.hero-copy{max-width:560px;position:relative;z-index:1}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:#5b7468;font-weight:700}
+h1{font:clamp(42px,7vw,74px)/.98 Georgia,serif;letter-spacing:-.055em;margin:15px 0}
+.hero p{font-size:16px;line-height:1.65;color:#4e665d;max-width:440px;margin:0}
+.hero-tag{display:inline-flex;margin-top:22px;padding:9px 14px;border-radius:99px;background:#fff9ef;color:#4e665d;font-size:12px;font-weight:700}
+.section-head{display:flex;justify-content:space-between;gap:18px;align-items:end;margin:32px 0 16px}
+.section-head h2{font:32px/1.1 Georgia,serif;margin:0;letter-spacing:-.03em}
+.section-head p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.search{width:min(280px,100%);padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:#fffdf8;font:inherit;outline:none}
+.search:focus{border-color:#8ba596;box-shadow:0 0 0 3px #dce7dc}
+.tabs,.filters{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.tab,.filter{border:1px solid var(--line);background:#fffdf8;color:var(--ink);padding:10px 15px;border-radius:99px;font:600 13px inherit;cursor:pointer;transition:.2s}
+.tab.active,.filter.active{background:var(--ink);color:white;border-color:var(--ink)}
+.tab:hover,.filter:hover{transform:translateY(-1px)}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin:12px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.place{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;min-height:270px;box-shadow:0 4px 18px rgba(36,54,44,.035)}
+.place-top{height:92px;padding:16px 18px;display:flex;align-items:flex-end;justify-content:space-between;background:linear-gradient(135deg,#f4f0e8,#e9e1d2)}
+.place[data-kind="Lanche"] .place-top{background:linear-gradient(135deg,#f6eee5,#eee0d0)}
+.place[data-kind="Café"] .place-top{background:linear-gradient(135deg,#f4efe6,#e9dfcf)}
+.place[data-kind="Sobremesa"] .place-top{background:linear-gradient(135deg,#f7eff0,#eee1e2)}
+.place[data-kind="Pizza"] .place-top{background:linear-gradient(135deg,#f5f0e5,#ebdfc6)}
+.emoji{display:none}.kind{font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:#49665b;background:rgba(255,255,255,.65);padding:7px 9px;border-radius:99px}
+.place-body{padding:17px 18px 18px;display:flex;flex-direction:column;flex:1}
+.place h3{font:22px/1.12 Georgia,serif;margin:0 0 7px;letter-spacing:-.025em}
+.meta{font-size:12px;color:var(--muted);line-height:1.5}
+.rating{display:flex;gap:7px;align-items:center;margin:12px 0 8px;font-size:13px}
+.star{color:#b78335}.price{font-size:11px;background:var(--sage2);border-radius:99px;padding:5px 8px;color:#4c695b;margin-left:auto}
+.desc{font-size:13px;line-height:1.5;color:#52665e;margin:0 0 16px}
+.actions{display:flex;gap:8px;margin-top:auto}
+.action{flex:1;text-decoration:none;text-align:center;background:var(--ink);color:white;border-radius:11px;padding:10px 8px;font-size:12px;font-weight:700}
+.action.secondary{background:#edf2e9;color:var(--ink)}
+.empty{display:none;padding:30px;text-align:center;color:var(--muted);background:#fffdf8;border:1px dashed var(--line);border-radius:18px}
+footer{margin:42px 0 26px;padding:24px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:12px;line-height:1.5}
+@media(max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero:after{right:-75px;opacity:.55}.hero-copy{max-width:75%}}
+@media(max-width:560px){.shell{padding:0 15px}.hero{min-height:290px;padding:28px 22px}.hero:after{width:210px;height:210px;right:-95px;top:5px;opacity:.38}.hero-copy{max-width:100%}.hero p{max-width:330px}.section-head{align-items:stretch;flex-direction:column}.search{width:100%}.grid{grid-template-columns:1fr}.place{min-height:0}.topline{font-size:10px}.brand{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div class="topline"><div class="brand">Cristal <span style="color:var(--gold)">.</span></div><div>Guia gastronômico · Litoral Norte de Santa Catarina</div></div></header>
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">Cristal apresenta · Guia local</div>
+    <h1>Sabores por<br>perto.</h1>
+    <p>Restaurantes, lanches, cafés e sobremesas selecionados para deixar sua estadia ainda mais gostosa.</p>
+    <div class="hero-tag">Escolha o lugar. Descubra o sabor.</div>
+  </div>
+</section>
+<div class="section-head">
+  <div><div class="eyebrow">Explore o guia</div><h2>Onde você está hospedado?</h2><p>Selecione o empreendimento para ver sugestões da região.</p></div>
+  <input id="search" class="search" type="search" placeholder="Buscar restaurante, lanche..." aria-label="Buscar estabelecimento">
+</div>
+<nav class="tabs" id="tabs" aria-label="Empreendimentos">
+<button class="tab active" data-area="venice">Venice Home Club</button>
+<button class="tab" data-area="angelus">Residencial Angelus</button>
+<button class="tab" data-area="lavitta">Lavitta Residence Beach</button>
+<button class="tab" data-area="vila">Vila Açoriana</button>
+<button class="tab" data-area="fiji">Fiji Easy Club</button>
+<button class="tab" data-area="liara">Liara Easy Club</button>
+<button class="tab" data-area="orion">Órion Easy Club</button>
+<button class="tab" data-area="summer">Summer Home Club</button>
+</nav>
+<div class="filters" id="filters" aria-label="Categorias">
+<button class="filter active" data-filter="Todos">Todos</button>
+<button class="filter" data-filter="Restaurante">Restaurantes</button>
+<button class="filter" data-filter="Lanche">Lanches</button>
+<button class="filter" data-filter="Café">Cafés</button>
+<button class="filter" data-filter="Sobremesa">Sobremesas</button>
+<button class="filter" data-filter="Pizza">Pizzarias</button>
+</div>
+<p class="note" id="area-note">Região do Itacolomi, em Balneário Piçarras. As opções podem atender tanto ao Venice quanto ao Angelus; confira o trajeto no mapa antes de sair.</p>
+<section class="grid" id="grid"></section>
+<div class="empty" id="empty">Não encontrei opções com esse filtro. Tente outra categoria ou busca.</div>
+<footer>
+  <div><strong>Cristal.</strong><br>Um guia de lugares para aproveitar a região.<br><span style="color:#b49a70">Equipe Cristal</span></div>
+  <div>As notas e quantidades de avaliações são referências consultadas na publicação deste guia e podem mudar. Preços, cardápios e horários devem ser confirmados diretamente com cada estabelecimento. Distâncias não foram estimadas.</div>
+</footer>
+</div>
+<script>
+const places = [
+  {
+    "areas": [
+      "venice",
+      "angelus",
+      "liara",
+      "orion",
+      "summer"
+    ],
+    "name": "D’Mar Bistrô",
+    "kind": "Restaurante",
+    "rating": "4,9",
+    "reviews": "24 avaliações",
+    "address": "Rua 3020, 145, Itacolomi, Balneário Piçarras, SC",
+    "desc": "Bistrô de frutos do mar; avaliação muito boa no Tripadvisor.",
+    "search": "D’Mar Bistrô Rua 3020, 145, Itacolomi, Balneário Piçarras, SC"
+  },
+  {
+    "areas": [
+      "venice",
+      "angelus",
+      "liara",
+      "orion",
+      "summer"
+    ],
+    "name": "Tutty’s Restaurante",
+    "kind": "Restaurante",
+    "rating": "4,3",
+    "reviews": "205 avaliações",
+    "address": "Rua Itacolomi, 25, Balneário Piçarras, SC",
+    "desc": "Restaurante brasileiro com frutos do mar, buffet e opções à la carte.",
+    "search": "Tutty’s Restaurante Rua Itacolomi, 25, Balneário Piçarras, SC"
+  },
+  {
+    "areas": [
+      "venice",
+      "angelus",
+      "liara",
+      "orion",
+      "summer"
+    ],
+    "name": "Galgos Cozinha do Mar",
+    "kind": "Restaurante",
+    "rating": "4,7",
+    "reviews": "48 avaliações",
+    "address": "Região do Itacolomi, Balneário Piçarras, SC",
+    "desc": "Restaurante de cozinha do mar e pratos contemporâneos. Confirme o endereço exato no mapa.",
+    "search": "Galgos Cozinha do Mar Região do Itacolomi, Balneário Piçarras, SC"
+  },
+  {
+    "areas": [
+      "fiji"
+    ],
+    "name": "Piatti Della Mamma",
+    "kind": "Restaurante",
+    "rating": "4,9",
+    "reviews": "51 avaliações",
+    "address": "Avenida Vereador João Figueiredo, 760, Marina Park SC, Centro, Balneário Piçarras, SC",
+    "desc": "Culinária italiana e comida feita com capricho.",
+    "search": "Piatti Della Mamma Marina Park SC, Balneário Piçarras, SC"
+  },
+  {
+    "areas": [
+      "venice",
+      "angelus",
+      "liara",
+      "orion",
+      "summer"
+    ],
+    "name": "Dom Artesano Sushi Delivery",
+    "kind": "Restaurante",
+    "rating": "Consulte avaliações atuais",
+    "reviews": "—",
+    "address": "Rua Victor Zimmermann, 800, Itacolomi, Balneário Piçarras, SC",
+    "desc": "Opção de sushi para pedir e aproveitar na hospedagem.",
+    "search": "Dom Artesano Sushi Delivery Rua Victor Zimmermann, 800, Itacolomi, Balneário Piçarras, SC"
+  },
+  {
+    "areas": [
+      "venice",
+      "angelus",
+      "liara",
+      "orion",
+      "summer"
+    ],
+    "name": "Mister Naza Burger",
+    "kind": "Lanche",
+    "rating": "Consulte avaliações atuais",
+    "reviews": "—",
+    "address": "Rua 3500, 672, Itacolomi, Balneário Piçarras, SC",
+    "desc": "Hamburgueria da região do Itacolomi.",
+    "search": "Mister Naza Burger Rua 3500, 672, Itacolomi, Balneário Piçarras, SC"
+  },
+  {
+    "areas": [
+      "venice",
+      "angelus",
+      "liara",
+      "orion",
+      "summer"
+    ],
+    "name": "Bunker Burger 46",
+    "kind": "Lanche",
+    "rating": "4,8",
+    "reviews": "103 avaliações",
+    "address": "Rua Campo Largo, 46, Itacolomi, Balneário Piçarras, SC",
+    "desc": "Hamburgueria com hambúrgueres artesanais.",
+    "search": "Bunker Burger 46 Rua Campo Largo, 46, Itacolomi, Balneário Piçarras, SC"
+  },
+  {
+    "areas": [
+      "venice",
+      "angelus",
+      "liara",
+      "orion",
+      "summer"
+    ],
+    "name": "60 Sabores Artesanal – Itacolomi",
+    "kind": "Sobremesa",
+    "rating": "4,8",
+    "reviews": "49 avaliações",
+    "address": "Avenida Nereu Ramos, 2660, Itacolomi, Balneário Piçarras, SC",
+    "desc": "Sorvetes artesanais e açaí.",
+    "search": "60 Sabores Artesanal – Itacolomi Avenida Nereu Ramos, 2660, Itacolomi, Balneário Piçarras, SC"
+  },
+  {
+    "areas": [
+      "venice",
+      "angelus",
+      "liara",
+      "orion",
+      "summer"
+    ],
+    "name": "60 Sabores Artesanal – Itacolomi II",
+    "kind": "Sobremesa",
+    "rating": "4,7",
+    "reviews": "56 avaliações",
+    "address": "Avenida Nereu Ramos, 5292, Itacolomi, Balneário Piçarras, SC",
+    "desc": "Sorvetes e sobremesas na região do Itacolomi.",
+    "search": "60 Sabores Artesanal – Itacolomi II Avenida Nereu Ramos, 5292, Itacolomi, Balneário Piçarras, SC"
+  },
+  {
+    "areas": [
+      "venice",
+      "angelus",
+      "liara",
+      "orion",
+      "summer"
+    ],
+    "name": "Damay Itacolomi",
+    "kind": "Café",
+    "rating": "4,6",
+    "reviews": "245 avaliações Google",
+    "address": "Rua Sororoca, 4318, Itacolomi, Balneário Piçarras, SC",
+    "desc": "Cafeteria e confeitaria; café, tortas e doces.",
+    "search": "Damay Itacolomi Rua Sororoca, 4318, Itacolomi, Balneário Piçarras, SC"
+  },
+  {
+    "areas": [
+      "venice",
+      "angelus",
+      "liara",
+      "orion",
+      "summer"
+    ],
+    "name": "O Francês",
+    "kind": "Café",
+    "rating": "Consulte avaliações atuais",
+    "reviews": "—",
+    "address": "Avenida Nereu Ramos, 3801, Itacolomi, Balneário Piçarras, SC",
+    "desc": "Padaria e confeitaria com opções para café da manhã e lanche.",
+    "search": "O Francês Avenida Nereu Ramos, 3801, Itacolomi, Balneário Piçarras, SC"
+  },
+  {
+    "areas": [
+      "venice",
+      "angelus",
+      "liara",
+      "orion",
+      "summer"
+    ],
+    "name": "Pizza Big Piçarras",
+    "kind": "Pizza",
+    "rating": "Consulte avaliações atuais",
+    "reviews": "—",
+    "address": "Avenida Nereu Ramos, 4975, Itacolomi, Balneário Piçarras, SC",
+    "desc": "Pizzaria no bairro Itacolomi.",
+    "search": "Pizza Big Piçarras Avenida Nereu Ramos, 4975, Itacolomi, Balneário Piçarras, SC"
+  },
+  {
+    "areas": [
+      "venice",
+      "angelus",
+      "liara",
+      "orion",
+      "summer"
+    ],
+    "name": "Best Açaí",
+    "kind": "Sobremesa",
+    "rating": "Consulte avaliações atuais",
+    "reviews": "—",
+    "address": "Itacolomi, Balneário Piçarras, SC",
+    "desc": "Açaí e sobremesas. Cadastro separado da Sorveteria Beste; confirme a unidade no mapa.",
+    "search": "Best Açaí Itacolomi, Balneário Piçarras, SC"
+  },
+  {
+    "areas": [
+      "venice",
+      "angelus",
+      "liara",
+      "orion",
+      "summer"
+    ],
+    "name": "Sorveteria Beste",
+    "kind": "Sobremesa",
+    "rating": "Consulte avaliações atuais",
+    "reviews": "—",
+    "address": "Balneário Piçarras, SC",
+    "desc": "Sorveteria indicada para a região. Confirme a unidade no mapa.",
+    "search": "Sorveteria Beste Balneário Piçarras, SC"
+  },
+  {
+    "areas": [
+      "fiji"
+    ],
+    "name": "Panificadora Patrícia",
+    "kind": "Café",
+    "rating": "4,9",
+    "reviews": "2.504 avaliações",
+    "address": "Avenida Getúlio Vargas, 588, Centro, Balneário Piçarras, SC",
+    "desc": "Padaria e cafeteria; incluída como opção do Centro para quem está nos empreendimentos próximos.",
+    "search": "Panificadora Patrícia Avenida Getúlio Vargas, 588, Centro, Balneário Piçarras, SC"
+  },
+  {
+    "areas": [
+      "lavitta"
+    ],
+    "name": "Lupã Armação",
+    "kind": "Café",
+    "rating": "4,5",
+    "reviews": "6.347 avaliações",
+    "address": "Avenida Eugênio Krause, 4368, Armação, Penha, SC",
+    "desc": "Padaria e gastronomia com café, refeições, sanduíches, salgados e pizzas.",
+    "search": "Lupã Armação Avenida Eugênio Krause, 4368, Armação, Penha, SC"
+  },
+  {
+    "areas": [
+      "lavitta"
+    ],
+    "name": "Marita – Café e Restaurante",
+    "kind": "Restaurante",
+    "rating": "4,4",
+    "reviews": "24 avaliações",
+    "address": "Avenida Eugênio Krause, 3323, Armação, Penha, SC",
+    "desc": "Restaurante de comida brasileira, buffet por quilo ou livre e sobremesas.",
+    "search": "Marita – Café e Restaurante Avenida Eugênio Krause, 3323, Armação, Penha, SC"
+  },
+  {
+    "areas": [
+      "lavitta"
+    ],
+    "name": "Casa do Tempero",
+    "kind": "Restaurante",
+    "rating": "4,9",
+    "reviews": "3.281 avaliações",
+    "address": "Rua Maria Emília de Costa, 250, Armação, Penha, SC",
+    "desc": "Restaurante de culinária brasileira e açoriana, com pratos variados.",
+    "search": "Casa do Tempero Rua Maria Emília de Costa, 250, Armação, Penha, SC"
+  },
+  {
+    "areas": [
+      "lavitta"
+    ],
+    "name": "Restaurante Cumadis Express",
+    "kind": "Restaurante",
+    "rating": "5,0",
+    "reviews": "1 avaliação",
+    "address": "Penha, SC",
+    "desc": "Opção de restaurante na região; poucas avaliações disponíveis.",
+    "search": "Restaurante Cumadis Express Penha, SC"
+  },
+  {
+    "areas": [
+      "lavitta"
+    ],
+    "name": "Sabor Especial",
+    "kind": "Lanche",
+    "rating": "4,6",
+    "reviews": "292 avaliações",
+    "address": "Rua Tijucas, 138, Armação, Penha, SC",
+    "desc": "Pastelaria e restaurante de perfil caseiro.",
+    "search": "Sabor Especial Rua Tijucas, 138, Armação, Penha, SC"
+  },
+  {
+    "areas": [
+      "lavitta"
+    ],
+    "name": "Burger Films",
+    "kind": "Lanche",
+    "rating": "4,8",
+    "reviews": "1.490 avaliações",
+    "address": "Avenida Eugênio Krause, 3045, Armação, Penha, SC",
+    "desc": "Hamburgueria temática para lanche ou jantar.",
+    "search": "Burger Films Avenida Eugênio Krause, 3045, Armação, Penha, SC"
+  },
+  {
+    "areas": [
+      "lavitta"
+    ],
+    "name": "Coizarada",
+    "kind": "Lanche",
+    "rating": "5,0",
+    "reviews": "788 avaliações",
+    "address": "Rua Inácio Francisco de Souza, 350, Armação, Penha, SC",
+    "desc": "Lanches, pão de alho recheado, pastéis e pizzas; muito bem avaliado.",
+    "search": "Coizarada Rua Inácio Francisco de Souza, 350, Armação, Penha, SC"
+  },
+  {
+    "areas": [
+      "lavitta"
+    ],
+    "name": "Batatas Litoral",
+    "kind": "Restaurante",
+    "rating": "4,3",
+    "reviews": "6 avaliações",
+    "address": "Rua Inácio Francisco de Souza, 27, Armação, Penha, SC",
+    "desc": "Batatas recheadas, porções e opções rápidas; poucas avaliações disponíveis.",
+    "search": "Batatas Litoral Rua Inácio Francisco de Souza, 27, Armação, Penha, SC"
+  },
+  {
+    "areas": [
+      "lavitta"
+    ],
+    "name": "60 Sabores Artesanal – Penha",
+    "kind": "Sobremesa",
+    "rating": "4,8",
+    "reviews": "79 avaliações",
+    "address": "Rua Inácio Francisco de Souza, 104, Armação, Penha, SC",
+    "desc": "Sorveteria artesanal e opções de sobremesa.",
+    "search": "60 Sabores Artesanal – Penha Rua Inácio Francisco de Souza, 104, Armação, Penha, SC"
+  },
+  {
+    "areas": [
+      "lavitta"
+    ],
+    "name": "Cowboys da Pizza",
+    "kind": "Pizza",
+    "rating": "4,8",
+    "reviews": "4.011 avaliações",
+    "address": "Avenida Eugênio Krause, 5200, Armação, Penha, SC",
+    "desc": "Pizzaria bastante avaliada na região de Armação.",
+    "search": "Cowboys da Pizza Avenida Eugênio Krause, 5200, Armação, Penha, SC"
+  },
+  {
+    "areas": [
+      "lavitta"
+    ],
+    "name": "La Barca Restaurante e Pizzaria",
+    "kind": "Pizza",
+    "rating": "4,2",
+    "reviews": "140 avaliações",
+    "address": "Avenida Itapocorói, 2266, Armação, Penha, SC",
+    "desc": "Restaurante e pizzaria na região de Armação.",
+    "search": "La Barca Restaurante e Pizzaria Avenida Itapocorói, 2266, Armação, Penha, SC"
+  },
+  {
+    "areas": [
+      "lavitta"
+    ],
+    "name": "La Cazza Pizzaria",
+    "kind": "Pizza",
+    "rating": "4,4",
+    "reviews": "325 avaliações",
+    "address": "Avenida São João, 15, Armação, Penha, SC",
+    "desc": "Pizzaria e hamburgueria na região de Armação.",
+    "search": "La Cazza Pizzaria Avenida São João, 15, Armação, Penha, SC"
+  },
+  {
+    "areas": [
+      "vila"
+    ],
+    "name": "Cafeteria Damay – Vila Açoriana",
+    "kind": "Café",
+    "rating": "4,7",
+    "reviews": "71 avaliações Google",
+    "address": "Paralela da BR-101, 2311, Itajuba, Barra Velha, SC",
+    "desc": "Cafeteria e confeitaria no complexo Vila Açoriana.",
+    "search": "Cafeteria Damay – Vila Açoriana Paralela da BR-101, 2311, Itajuba, Barra Velha, SC"
+  },
+  {
+    "areas": [
+      "vila"
+    ],
+    "name": "La Plaud Itajuba",
+    "kind": "Café",
+    "rating": "Consulte avaliações atuais",
+    "reviews": "—",
+    "address": "Itajuba, Barra Velha, SC",
+    "desc": "Cafeteria indicada na região de Itajuba. Endereço detalhado ainda não confirmado; abra o mapa para localizar a unidade.",
+    "search": "La Plaud Itajuba Itajuba, Barra Velha, SC"
+  },
+  {
+    "areas": [
+      "vila"
+    ],
+    "name": "Panificadora & Confeitaria Larissa",
+    "kind": "Café",
+    "rating": "4,6",
+    "reviews": "9 avaliações",
+    "address": "Avenida Itajuba, 928, Itajuba, Barra Velha, SC",
+    "desc": "Padaria, café e lanches rápidos.",
+    "search": "Panificadora & Confeitaria Larissa Avenida Itajuba, 928, Itajuba, Barra Velha, SC"
+  },
+  {
+    "areas": [
+      "vila"
+    ],
+    "name": "Bier Coast",
+    "kind": "Restaurante",
+    "rating": "4,7",
+    "reviews": "193 avaliações",
+    "address": "Rua Pedras Brancas, 149, Itajuba, Barra Velha, SC",
+    "desc": "Restaurante e choperia com cozinha brasileira e frutos do mar.",
+    "search": "Bier Coast Rua Pedras Brancas, 149, Itajuba, Barra Velha, SC"
+  },
+  {
+    "areas": [
+      "vila"
+    ],
+    "name": "Dhukais Restaurante",
+    "kind": "Restaurante",
+    "rating": "4,3",
+    "reviews": "26 avaliações",
+    "address": "Rua Professor Osny Azevedo, 126, Itajuba, Barra Velha, SC",
+    "desc": "Restaurante de frutos do mar e pratos brasileiros.",
+    "search": "Dhukais Restaurante Rua Professor Osny Azevedo, 126, Itajuba, Barra Velha, SC"
+  },
+  {
+    "areas": [
+      "vila"
+    ],
+    "name": "Amo-te Portugal",
+    "kind": "Restaurante",
+    "rating": "4,8",
+    "reviews": "199 avaliações",
+    "address": "Rua José Quintino Pereira, 120, Itajuba, Barra Velha, SC",
+    "desc": "Restaurante de inspiração portuguesa.",
+    "search": "Amo-te Portugal Rua José Quintino Pereira, 120, Itajuba, Barra Velha, SC"
+  },
+  {
+    "areas": [
+      "vila"
+    ],
+    "name": "Babico",
+    "kind": "Lanche",
+    "rating": "4,6",
+    "reviews": "4.414 avaliações",
+    "address": "Avenida Itajuba, 2056, Itajuba, Barra Velha, SC",
+    "desc": "Pastelaria, sushi e hamburgueria; muitas avaliações positivas.",
+    "search": "Babico Avenida Itajuba, 2056, Itajuba, Barra Velha, SC"
+  },
+  {
+    "areas": [
+      "vila"
+    ],
+    "name": "Batistti Itajuba",
+    "kind": "Lanche",
+    "rating": "4,8",
+    "reviews": "174 avaliações Google",
+    "address": "Avenida Itajuba, 3749, sala 01, Itajuba, Barra Velha, SC",
+    "desc": "Pastéis, hambúrgueres, croissants, sorvetes, milk-shakes e açaí.",
+    "search": "Batistti Itajuba Avenida Itajuba, 3749, sala 01, Itajuba, Barra Velha, SC"
+  },
+  {
+    "areas": [
+      "vila"
+    ],
+    "name": "Itajuba Food Park",
+    "kind": "Lanche",
+    "rating": "4,5",
+    "reviews": "615 avaliações",
+    "address": "Avenida Itajuba, 941, Itajuba, Barra Velha, SC",
+    "desc": "Espaço gastronômico com diferentes opções de comida.",
+    "search": "Itajuba Food Park Avenida Itajuba, 941, Itajuba, Barra Velha, SC"
+  },
+  {
+    "areas": [
+      "vila"
+    ],
+    "name": "Tutti Dolci Cucaria e Confeitaria",
+    "kind": "Sobremesa",
+    "rating": "4,1",
+    "reviews": "96 avaliações",
+    "address": "Rua Jaraguá, 13, Itajuba, Barra Velha, SC",
+    "desc": "Cucas e confeitaria para sobremesa.",
+    "search": "Tutti Dolci Cucaria e Confeitaria Rua Jaraguá, 13, Itajuba, Barra Velha, SC"
+  },
+  {
+    "areas": [
+      "vila"
+    ],
+    "name": "Dompí Açaiteria",
+    "kind": "Sobremesa",
+    "rating": "4,3",
+    "reviews": "16 avaliações",
+    "address": "Avenida Itajuba, 2311, sala 22, Itajuba, Barra Velha, SC",
+    "desc": "Açaí, sorvetes e sobremesas.",
+    "search": "Dompí Açaiteria Avenida Itajuba, 2311, sala 22, Itajuba, Barra Velha, SC"
+  },
+  {
+    "areas": [
+      "vila"
+    ],
+    "name": "La Bella Fatia",
+    "kind": "Pizza",
+    "rating": "4,7",
+    "reviews": "998 avaliações",
+    "address": "Centro de Barra Velha, SC",
+    "desc": "Pizzaria com delivery na região de Barra Velha; confira a localização exata no mapa.",
+    "search": "La Bella Fatia Centro de Barra Velha, SC"
+  },
+  {
+    "areas": [
+      "fiji"
+    ],
+    "name": "Di Maria",
+    "kind": "Restaurante",
+    "rating": "4,6",
+    "reviews": "69 avaliações",
+    "address": "Rua Antonio Agnelo Santana, 6, Balneário Piçarras, SC",
+    "desc": "Buffet self-service com variedade de pratos.",
+    "search": "Di Maria Rua Antonio Agnelo Santana, 6, Balneário Piçarras, SC"
+  },
+  {
+    "areas": [
+      "fiji"
+    ],
+    "name": "Nacho Man",
+    "kind": "Restaurante",
+    "rating": "4,9",
+    "reviews": "1.181 avaliações",
+    "address": "Rua Geraldina Silva Santos, 136, Centro, Balneário Piçarras, SC",
+    "desc": "Restaurante mexicano com tacos, nachos e burritos.",
+    "search": "Nacho Man Rua Geraldina Silva Santos, 136, Centro, Balneário Piçarras, SC"
+  },
+  {
+    "areas": [
+      "fiji"
+    ],
+    "name": "Piçarras Station63",
+    "kind": "Restaurante",
+    "rating": "4,7",
+    "reviews": "1.254 avaliações",
+    "address": "Avenida Nereu Ramos, 840, Centro, Balneário Piçarras, SC",
+    "desc": "Restaurante e gastrobar na orla.",
+    "search": "Piçarras Station63 Avenida Nereu Ramos, 840, Centro, Balneário Piçarras, SC"
+  },
+  {
+    "areas": [
+      "fiji"
+    ],
+    "name": "Praça Rippa",
+    "kind": "Restaurante",
+    "rating": "4,7",
+    "reviews": "1.474 avaliações",
+    "address": "Avenida Nereu Ramos, 780, Centro, Balneário Piçarras, SC",
+    "desc": "Espaço gastronômico à beira-mar com diferentes opções.",
+    "search": "Praça Rippa Avenida Nereu Ramos, 780, Centro, Balneário Piçarras, SC"
+  },
+  {
+    "areas": [
+      "fiji"
+    ],
+    "name": "Divina Padaria e Restaurante",
+    "kind": "Café",
+    "rating": "4,8",
+    "reviews": "31 avaliações",
+    "address": "Rua Marcílio Dias, 87, Centro, Balneário Piçarras, SC",
+    "desc": "Padaria, cafeteria e restaurante.",
+    "search": "Divina Padaria e Restaurante Rua Marcílio Dias, 87, Centro, Balneário Piçarras, SC"
+  },
+  {
+    "areas": [
+      "fiji"
+    ],
+    "name": "Dois Irmãos",
+    "kind": "Café",
+    "rating": "Consulte avaliações atuais",
+    "reviews": "—",
+    "address": "Avenida Getúlio Vargas, 96, Centro, Balneário Piçarras, SC",
+    "desc": "Padaria, confeitaria e cafeteria; também tem opções de lanches e refeições.",
+    "search": "Dois Irmãos Avenida Getúlio Vargas, 96, Centro, Balneário Piçarras, SC"
+  },
+  {
+    "areas": [
+      "fiji"
+    ],
+    "name": "Damay Piçarras – Centro",
+    "kind": "Café",
+    "rating": "4,5",
+    "reviews": "1.486 avaliações",
+    "address": "Rua Curitiba, 29, Centro, Balneário Piçarras, SC",
+    "desc": "Cafeteria e confeitaria com cafés, doces e salgados.",
+    "search": "Damay Piçarras – Centro Rua Curitiba, 29, Centro, Balneário Piçarras, SC"
+  },
+  {
+    "areas": [
+      "fiji"
+    ],
+    "name": "Na Brasa",
+    "kind": "Lanche",
+    "rating": "4,4",
+    "reviews": "625 avaliações",
+    "address": "Avenida José Temistócles de Macedo, 345, Centro, Balneário Piçarras, SC",
+    "desc": "Hamburgueria e restaurante com lanches e refeições.",
+    "search": "Na Brasa Avenida José Temistócles de Macedo, 345, Centro, Balneário Piçarras, SC"
+  },
+  {
+    "areas": [
+      "fiji"
+    ],
+    "name": "Na Garagem Burguer’s",
+    "kind": "Lanche",
+    "rating": "5,0",
+    "reviews": "4 avaliações",
+    "address": "Rua Eulálio da Trindade, 555, Centro, Balneário Piçarras, SC",
+    "desc": "Hamburgueria; nota baseada em poucas avaliações.",
+    "search": "Na Garagem Burguer’s Rua Eulálio da Trindade, 555, Centro, Balneário Piçarras, SC"
+  },
+  {
+    "areas": [
+      "fiji"
+    ],
+    "name": "Pastelaria Blumenau",
+    "kind": "Lanche",
+    "rating": "4,2",
+    "reviews": "286 avaliações",
+    "address": "Rua Nackle Francisco, 257, Centro, Balneário Piçarras, SC",
+    "desc": "Pastelaria tradicional com opções de refeições.",
+    "search": "Pastelaria Blumenau Rua Nackle Francisco, 257, Centro, Balneário Piçarras, SC"
+  },
+  {
+    "areas": [
+      "fiji"
+    ],
+    "name": "Top Haus",
+    "kind": "Pizza",
+    "rating": "4,6",
+    "reviews": "4.120 avaliações",
+    "address": "Avenida Nereu Ramos, 299, Centro, Balneário Piçarras, SC",
+    "desc": "Pizzaria conhecida pelo rodízio e variedade de sabores.",
+    "search": "Top Haus Avenida Nereu Ramos, 299, Centro, Balneário Piçarras, SC"
+  },
+  {
+    "areas": [
+      "fiji"
+    ],
+    "name": "Cordazzo’s Pizzaria & Trattoria",
+    "kind": "Pizza",
+    "rating": "4,4",
+    "reviews": "587 avaliações",
+    "address": "Avenida Nereu Ramos, 343, Centro, Balneário Piçarras, SC",
+    "desc": "Pizzaria e trattoria italiana.",
+    "search": "Cordazzo’s Pizzaria & Trattoria Avenida Nereu Ramos, 343, Centro, Balneário Piçarras, SC"
+  },
+  {
+    "areas": [
+      "fiji"
+    ],
+    "name": "Don Diovani Pizza Artesanal",
+    "kind": "Pizza",
+    "rating": "4,5",
+    "reviews": "50 avaliações",
+    "address": "Avenida Emanoel Pinto, 893, Centro, Balneário Piçarras, SC",
+    "desc": "Pizzaria artesanal de proposta italiana.",
+    "search": "Don Diovani Pizza Artesanal Avenida Emanoel Pinto, 893, Centro, Balneário Piçarras, SC"
+  },
+  {
+    "areas": [
+      "fiji"
+    ],
+    "name": "Pizzaria Maria Gabriela",
+    "kind": "Pizza",
+    "rating": "Consulte avaliações atuais",
+    "reviews": "—",
+    "address": "Avenida Emanoel Pinto, 119, Centro, Balneário Piçarras, SC",
+    "desc": "Pizzaria solicitada para a região do Fiji; confirme o endereço da unidade no mapa.",
+    "search": "Pizzaria Maria Gabriela Avenida Emanoel Pinto, 119, Centro, Balneário Piçarras, SC"
+  },
+  {
+    "areas": [
+      "fiji"
+    ],
+    "name": "Sorveteria Beste",
+    "kind": "Sobremesa",
+    "rating": "Consulte avaliações atuais",
+    "reviews": "—",
+    "address": "Balneário Piçarras, SC",
+    "desc": "Sorveteria indicada para a região do Fiji; cadastro separado do Best Açaí.",
+    "search": "Sorveteria Beste Balneário Piçarras, SC"
+  },
+  {
+    "areas": [
+      "fiji"
+    ],
+    "name": "Best Açaí",
+    "kind": "Sobremesa",
+    "rating": "Consulte avaliações atuais",
+    "reviews": "—",
+    "address": "Balneário Piçarras, SC",
+    "desc": "Açaí e sobremesas; cadastro separado da Sorveteria Beste.",
+    "search": "Best Açaí Balneário Piçarras, SC"
+  },
+  {
+    "areas": [
+      "fiji"
+    ],
+    "name": "Meu Mundo Açucarado",
+    "kind": "Sobremesa",
+    "rating": "4,9",
+    "reviews": "1.726 avaliações",
+    "address": "Antônio Quintino Pires, 33, Centro, Balneário Piçarras, SC",
+    "desc": "Loja de sobremesas e doces.",
+    "search": "Meu Mundo Açucarado Antônio Quintino Pires, 33, Centro, Balneário Piçarras, SC"
+  },
+  {
+    "areas": [
+      "vila"
+    ],
+    "name": "D’França Restaurante",
+    "kind": "Restaurante",
+    "rating": "Consulte avaliações atuais",
+    "reviews": "—",
+    "address": "Rua José Quintino Pereira, 304, Itajuba, Barra Velha, SC",
+    "desc": "Restaurante em Itajuba; endereço encontrado em diretório local.",
+    "search": "D'França Restaurante Rua José Quintino Pereira 304 Itajuba Barra Velha SC"
+  }
+];
+const labels={venice:"Venice Home Club",angelus:"Residencial Angelus",lavitta:"Lavitta Residence Beach",vila:"Vila Açoriana",fiji:"Fiji Easy Club"};
+const notes={venice:"Região do Itacolomi, em Balneário Piçarras. Sugestões na região do empreendimento; confira o trajeto no mapa antes de sair.",angelus:"Região do Itacolomi, em Balneário Piçarras. Como Venice e Angelus ficam no mesmo bairro, algumas opções se repetem; confira o trajeto no mapa.",lavitta:"Região da Armação, em Penha. Confira o trajeto e os horários atualizados antes de sair.",vila:"Região de Itajuba, Barra Velha. A Cafeteria Damay fica no próprio complexo Vila Açoriana; as demais opções ficam na região.",fiji:"Centro de Balneário Piçarras, nas proximidades do Fiji Easy Club. Confira o trajeto no mapa antes de sair.",liara:"Rua José Sabino, no Itacolomi, em Balneário Piçarras. Sugestões compartilhadas com outros empreendimentos do bairro.",orion:"Avenida Nereu Ramos, no Itacolomi, em Balneário Piçarras. Sugestões compartilhadas com outros empreendimentos do bairro.",summer:"Região do Itacolomi, em Balneário Piçarras. Sugestões compartilhadas com outros empreendimentos próximos."};
+let area="venice",filter="Todos";
+const grid=document.getElementById("grid"),empty=document.getElementById("empty"),search=document.getElementById("search");
+function render(){
+ document.getElementById("area-note").textContent=notes[area];
+ const q=search.value.trim().toLocaleLowerCase("pt-BR");
+ const shown=places.filter(p=>p.areas.includes(area)&&(filter==="Todos"||p.kind===filter)&&(!q||(p.name+" "+p.desc+" "+p.kind+" "+p.address).toLocaleLowerCase("pt-BR").includes(q)));
+ grid.innerHTML=shown.map(p=>{
+ const map="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.search);
+ return `<article class="place" data-kind="${p.kind}"><div class="place-top"><span class="kind">${p.kind}</span></div><div class="place-body"><h3>${p.name}</h3><div class="meta">${p.address}</div><div class="rating"><span class="star">★</span><strong>${p.rating}</strong><span class="meta">${p.reviews}</span></div><p class="desc">${p.desc}</p><div class="actions"><a class="action" href="${map}" target="_blank" rel="noopener">Ver no mapa ↗</a><span class="price">${p.price || "Consulte valores"}</span></div></div></article>`;
+ }).join("");
+ empty.style.display=shown.length?"none":"block";
+}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{area=b.dataset.area;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));filter="Todos";document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="Todos"));search.value="";render()}));
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()}));
+search.addEventListener("input",render);
+render();
+</script>
+</body></html>
